@@ -34,10 +34,15 @@ export function TitleScreen({ onStart, onResume, signedIn, name, save, loadingSa
           <ChestArt />
         </motion.div>
         <motion.div {...rise(0.3)}><Ornament><span className="mc-title-kicker">A Gothic Duel</span></Ornament></motion.div>
-        <motion.h1 initial={{ opacity: 0, scale: 1.15, filter: 'blur(14px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} transition={{ delay: 0.5, duration: 1.6, ease: [0.16, 1, 0.3, 1] }} className="mc-title -my-4 sm:-my-8">
+        <h1 className="mc-title -my-4 sm:-my-8">
           <span className="sr-only">Merlin's Chest</span>
-          <img src="https://images.fillout.com/962167/5uyzbycpj7/generated-images/ffyTP6WyWkYDDaFmkqscdk/img_Ix36OilxswudO80M.jpg" alt="" aria-hidden draggable={false} className="mc-logo-img w-[min(92vw,720px)]" />
-        </motion.h1>
+          <motion.img
+            src="https://images.fillout.com/962167/5uyzbycpj7/generated-images/ffyTP6WyWkYDDaFmkqscdk/img_Ix36OilxswudO80M.jpg"
+            alt="" aria-hidden draggable={false}
+            initial={{ opacity: 0, scale: 1.12 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.5, duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
+            className="mc-logo-img w-[min(92vw,720px)]"
+          />
+        </h1>
         <motion.div {...rise(1)}><Flourish className="w-64 sm:w-80" /></motion.div>
         <motion.p {...rise(1.1)} className="mc-tagline max-w-xl text-left sm:text-center">
           The old wizard is dead. Three ruined guardians stand between you and the chest he left behind. Reach it first.
