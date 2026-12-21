@@ -519,8 +519,6 @@
 
 .mc-logo-img {
   display: block; height: auto; mix-blend-mode: screen;
-  -webkit-mask-image: radial-gradient(ellipse 52% 50% at 50% 50%, #000 78%, transparent 100%);
-  mask-image: radial-gradient(ellipse 52% 50% at 50% 50%, #000 78%, transparent 100%);
   filter: contrast(1.08) saturate(1.1) drop-shadow(0 0 30px rgba(255, 170, 60, 0.25));
   animation: mc-logo-glow 5s ease-in-out infinite;
 }
