@@ -1,22 +1,25 @@
 /** Background music: one looping track per mood, crossfaded as the game moves between scenes. */
-export type Mood = 'title' | 'story' | 'act1' | 'act2' | 'act3' | 'boss' | 'spoils';
+export type Mood = 'title' | 'story' | 'act1' | 'act2' | 'act3' | 'boss' | 'spoils' | 'defeat' | 'finale';
 
-/** Paste each uploaded Suno track's URL here. Moods without a track stay silent. */
-export const TRACKS: Record<Mood, string> = {
-  title: '',
-  story: '',
-  act1: '',
-  act2: '',
-  act3: '',
-  boss: '',
-  spoils: '',
+const m = (f: string) => `/music/${f}.mp3`;
+/** Free-licensed tracks from OpenGameArt.org. Moods with several tracks alternate between battles. */
+export const TRACKS: Record<Mood, string[]> = {
+  title: [m('isle-of-avalon')],
+  story: [m('medieval-exploration')],
+  act1: [m('dark-forest-theme'), m('medieval-battle')],
+  act2: [m('dungeon-ambience'), m('death-waltz')],
+  act3: [m('dark-bishop'), m('medieval-battle')],
+  boss: [m('the-final-battle')],
+  spoils: [m('medieval-rejoicing')],
+  defeat: [m('medieval-defeat-theme')],
+  finale: [m('fantasy-lament-for-a-warriors-soul')],
 };
 
 const MUSIC_KEY = 'mc-music-off';
 const VOLUME = 0.45;
-let current: { mood: Mood; el: HTMLAudioElement } | null = null;
+let current: { mood: string; el: HTMLAudioElement } | null = null;
 let ducked = false;
-let wanted: Mood | null = null;
+let wanted: { mood: Mood; pick: number } | null = null;
 
 export const isMusicOff = () => typeof localStorage !== 'undefined' && localStorage.getItem(MUSIC_KEY) === '1';
 const target = () => (isMusicOff() ? 0 : ducked ? VOLUME * 0.35 : VOLUME);
@@ -33,24 +36,24 @@ function fade(el: HTMLAudioElement, to: number, ms: number, done?: () => void) {
   requestAnimationFrame(tick);
 }
 
-export function playMood(mood: Mood) {
-  wanted = mood;
-  if (current?.mood === mood || typeof window === 'undefined') return;
+export function playMood(mood: Mood, pick = 0) {
+  wanted = { mood, pick };
+  const list = TRACKS[mood];
+  const src = list[pick % list.length];
+  if (current?.mood === src || typeof window === 'undefined') return;
   const old = current;
   current = null;
   if (old) fade(old.el, 0, 2000, () => old.el.pause());
-  const src = TRACKS[mood];
-  if (!src) return;
   const el = new Audio(src);
   el.loop = true;
   el.volume = 0;
-  current = { mood, el };
+  current = { mood: src, el };
   void el.play().then(() => fade(el, target(), 2500)).catch(() => { current = null; });
 }
 
 /** Called after the first tap, when browsers start allowing audio. */
 export function resumeMusic() {
-  if (wanted && !current) playMood(wanted);
+  if (wanted && !current) playMood(wanted.mood, wanted.pick);
 }
 
 export function duckMusic(on: boolean) {
