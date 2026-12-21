@@ -1,4 +1,16 @@
 {
   "id": "5uyzbycpj7",
-  "accessMode": "external"
+  "accessMode": "external",
+  "pwaSettings": {
+    "enabled": true,
+    "title": "Merlins Chest",
+    "appIconUrl": "https://images.fillout.com/orgid-962167/flowpublicid-5uyzbycpj7/pwa/57b1f3cbc54b6f2f/source-3c47120c7ed640178e77b8c44cc216a3",
+    "icons": {
+      "icon192Url": "https://images.fillout.com/orgid-962167/flowpublicid-5uyzbycpj7/pwa/57b1f3cbc54b6f2f/icon-192.png",
+      "icon512Url": "https://images.fillout.com/orgid-962167/flowpublicid-5uyzbycpj7/pwa/57b1f3cbc54b6f2f/icon-512.png",
+      "appleTouchIconUrl": "https://images.fillout.com/orgid-962167/flowpublicid-5uyzbycpj7/pwa/57b1f3cbc54b6f2f/apple-touch-icon.png",
+      "favicon32Url": "https://images.fillout.com/orgid-962167/flowpublicid-5uyzbycpj7/pwa/57b1f3cbc54b6f2f/favicon-32.png"
+    },
+    "backgroundColor": "#ffffff"
+  }
 }
