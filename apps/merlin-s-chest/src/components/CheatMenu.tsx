@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { toast } from 'sonner';
-import { Wand2 } from 'lucide-react';
+import { Relic } from './Relic';
 import { Button } from '@project/components/ui/button';
 import { Input } from '@project/components/ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@project/components/ui/dialog';
@@ -45,13 +45,13 @@ export function CheatMenu({ api }: { api: GameApi }) {
 
   return (
     <>
-      <button onClick={() => setOpen(true)} aria-label="Cheats" className="fixed bottom-3 left-3 z-50 rounded-full p-2 text-muted-foreground/40 transition hover:text-accent">
-        <Wand2 className="h-4 w-4" />
+      <button onClick={() => setOpen(true)} aria-label="Cheats" className="fixed bottom-3 left-3 z-50 rounded-full p-2 opacity-40 transition hover:opacity-100">
+        <Relic name="wand" />
       </button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle>Forbidden Grimoire</DialogTitle>
+            <DialogTitle className="font-deco text-2xl mc-gold-text">Forbidden Grimoire</DialogTitle>
             <DialogDescription>{unlocked ? 'Twenty forbidden incantations. Use them wisely… or not.' : 'Speak the word of power.'}</DialogDescription>
           </DialogHeader>
           {!unlocked ? (

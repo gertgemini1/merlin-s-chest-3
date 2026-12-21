@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
-import { ChevronRight, FastForward } from 'lucide-react';
+import { Relic } from './Relic';
 import type { Chapter } from '../game/lore';
 import { SceneImage } from '../game/scenes';
 
@@ -33,10 +33,10 @@ export function StoryScreen({ chapter, onContinue }: { chapter: Chapter; onConti
           <motion.div initial={{ opacity: 0, letterSpacing: '0.8em' }} animate={{ opacity: 1, letterSpacing: '0.4em' }} transition={{ duration: 1.4 }} className="font-display text-xs uppercase text-accent sm:text-sm">
             {chapter.kicker}
           </motion.div>
-          <motion.h2 initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 1.2, delay: 0.3 }} className="mt-2 font-display text-4xl font-black mc-gold-text sm:text-6xl">
+          <motion.h2 initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 1.2, delay: 0.3 }} className="mt-2 font-deco text-4xl font-black mc-gold-text sm:text-6xl">
             {chapter.title}
           </motion.h2>
-          <div className="mt-6 max-h-[48vh] space-y-4 overflow-y-auto pr-2 text-base leading-relaxed text-foreground/90 sm:text-lg">
+          <div className="mt-6 max-h-[48vh] space-y-4 overflow-y-auto pr-2 font-story text-lg leading-relaxed text-foreground/90 sm:text-xl">
             {chapter.paragraphs.slice(0, shown).map((p, i) => (
               <motion.p key={i} initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 1 }} style={{ textShadow: '0 2px 8px #000' }}>
                 {p}
@@ -46,14 +46,14 @@ export function StoryScreen({ chapter, onContinue }: { chapter: Chapter; onConti
           <div className="mt-8 flex gap-3">
             {all ? (
               <motion.button initial={{ opacity: 0 }} animate={{ opacity: 1 }} onClick={onContinue} className="mc-btn flex items-center gap-2 px-8 py-3 text-lg">
-                Continue <ChevronRight className="h-5 w-5" />
+                Continue <Relic name="key" className="h-5 w-5" />
               </motion.button>
             ) : (
               <button onClick={() => setShown(chapter.paragraphs.length)} className="mc-btn-ghost flex items-center gap-2 px-5 py-2.5">
-                <FastForward className="h-4 w-4" /> Reveal all
+                <Relic name="hourglass" className="h-5 w-5" /> Reveal all
               </button>
             )}
-            {!all && <button onClick={onContinue} className="px-3 text-sm text-muted-foreground underline-offset-4 hover:underline">Skip</button>}
+            {!all && <button onClick={onContinue} className="px-3 font-display text-xs uppercase tracking-[0.2em] text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">Skip</button>}
           </div>
         </div>
       </div>

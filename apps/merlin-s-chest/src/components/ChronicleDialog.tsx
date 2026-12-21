@@ -20,7 +20,7 @@ export function ChronicleDialog({ open, onOpenChange }: { open: boolean; onOpenC
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="mc-panel max-h-[92dvh] max-w-5xl overflow-hidden border-primary/70 bg-popover p-0">
         <DialogHeader className="px-6 pt-6">
-          <DialogTitle className="font-display text-2xl mc-gold-text">The Chronicle of Carreg Ddu</DialogTitle>
+          <DialogTitle className="font-deco text-2xl mc-gold-text">The Chronicle of Carreg Ddu</DialogTitle>
           <DialogDescription>The lives behind the faces at the table, every foe in the dark, and every card in the chest.</DialogDescription>
         </DialogHeader>
         <Tabs defaultValue="heroes" className="px-0">

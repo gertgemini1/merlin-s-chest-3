@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Alegreya+Sans:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Alegreya+Sans:wght@400;500;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -416,3 +416,103 @@
 .mc-card.mc-glow {
   box-shadow: inset 0 0 0 1px rgba(255, 240, 190, 0.7), 0 0 0 2px var(--mc-cyan), 0 0 26px rgba(0, 240, 255, 0.7), 0 26px 40px rgba(0, 0, 0, 0.75);
 }
+
+
+/* ================= Cinematic upgrade ================= */
+.font-story { font-family: 'Cormorant Garamond', Georgia, serif; }
+.font-deco { font-family: 'Cinzel Decorative', 'Cinzel', serif; }
+
+/* Richer molten-gold headings everywhere */
+.mc-gold-text {
+  background: linear-gradient(178deg, #fffbe6 0%, #f6dd8a 18%, #d4a92e 42%, #7a5410 55%, #c99a2a 66%, #fbe7a1 84%, #b8861d 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(60, 38, 4, 0.95)) drop-shadow(0 3px 2px rgba(0,0,0,0.85)) drop-shadow(0 0 18px rgba(255, 190, 80, 0.28));
+}
+
+/* Hero title: layered engraving + sweeping shine */
+.mc-title { position: relative; display: inline-block; line-height: 0.92; }
+.mc-title-main {
+  font-family: 'Cinzel Decorative', 'Cinzel', serif; font-weight: 900;
+  font-size: clamp(3.2rem, 13vw, 8.5rem); letter-spacing: 0.02em;
+  background: linear-gradient(178deg, #fffdf0 0%, #fbe7a1 14%, #e0b445 34%, #8a5d0f 50%, #5c3c06 53%, #c99a2a 64%, #ffeeb0 82%, #a87818 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 0 #3a2504) drop-shadow(0 4px 0 #1c1202) drop-shadow(0 10px 18px rgba(0,0,0,0.9)) drop-shadow(0 0 40px rgba(255, 176, 64, 0.35));
+}
+.mc-title-shine {
+  position: absolute; inset: 0; pointer-events: none;
+  font-family: 'Cinzel Decorative', 'Cinzel', serif; font-weight: 900;
+  font-size: clamp(3.2rem, 13vw, 8.5rem); letter-spacing: 0.02em;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.95) 48%, rgba(180,250,255,0.6) 52%, transparent 60%);
+  background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: mc-shine 6.5s ease-in-out 2.2s infinite; mix-blend-mode: overlay;
+}
+@keyframes mc-shine { 0% { background-position: 120% 0; } 45%, 100% { background-position: -120% 0; } }
+.mc-title-kicker {
+  font-family: 'Cinzel', serif; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.55em; font-size: clamp(0.7rem, 2.2vw, 0.95rem); color: #e9d9a6;
+  text-shadow: 0 0 12px rgba(0, 240, 255, 0.45), 0 2px 4px #000;
+}
+.mc-tagline {
+  font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500;
+  font-size: clamp(1.1rem, 3.2vw, 1.45rem); line-height: 1.45; color: #efe4c6;
+  text-shadow: 0 2px 10px #000, 0 0 2px #000;
+}
+.mc-tagline::first-letter { font-family: 'Cinzel Decorative', serif; font-style: normal; font-size: 1.9em; color: #e9c95a; float: left; line-height: 0.9; margin-right: 0.08em; }
+.mc-flourish { filter: drop-shadow(0 0 4px rgba(255, 200, 90, 0.5)); }
+
+/* Relic icons */
+.mc-relic { object-fit: contain; mix-blend-mode: screen; filter: saturate(1.15) contrast(1.1) drop-shadow(0 0 6px rgba(255, 200, 120, 0.25)); -webkit-mask-image: radial-gradient(circle, #000 55%, transparent 72%); mask-image: radial-gradient(circle, #000 55%, transparent 72%); transform: scale(1.35); }
+
+/* Gilded plaque buttons */
+.mc-btn {
+  position: relative; font-family: 'Cinzel', serif; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+  color: #2a1a03; text-shadow: 0 1px 0 rgba(255, 245, 200, 0.6);
+  background: linear-gradient(180deg, #fff4c2 0%, #f0cf6a 22%, #c9982a 52%, #8f6612 78%, #d9b24a 100%);
+  border: 1px solid #fff1b8; border-radius: 6px; overflow: hidden;
+  box-shadow: 0 0 0 2px #2a1d06, 0 0 0 3px #a37f1f, inset 0 1px 0 rgba(255,255,255,0.7), inset 0 -3px 6px rgba(80,50,0,0.5), 0 10px 26px rgba(0,0,0,0.7), 0 0 26px rgba(255, 190, 70, 0.35);
+}
+.mc-btn::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.65) 50%, transparent 65%); transform: translateX(-120%); transition: transform 0.8s ease; pointer-events: none; }
+.mc-btn:hover:not(:disabled)::after { transform: translateX(120%); }
+.mc-btn:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 0 0 2px #2a1d06, 0 0 0 3px #e9c95a, inset 0 1px 0 rgba(255,255,255,0.7), inset 0 -3px 6px rgba(80,50,0,0.5), 0 14px 30px rgba(0,0,0,0.7), 0 0 40px rgba(255, 190, 70, 0.6); }
+.mc-btn-ghost {
+  font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #f0e2b4;
+  background: linear-gradient(180deg, rgba(40, 30, 56, 0.82), rgba(12, 9, 18, 0.88));
+  border: 1px solid rgba(212, 175, 55, 0.65); border-radius: 6px; backdrop-filter: blur(6px);
+  box-shadow: inset 0 1px 0 rgba(255, 230, 160, 0.18), inset 0 0 0 1px rgba(0,0,0,0.6), 0 6px 18px rgba(0,0,0,0.55);
+  text-shadow: 0 1px 3px #000; transition: all 0.2s ease;
+}
+.mc-btn-ghost:hover { border-color: #f3dc8a; color: #fff6d6; box-shadow: inset 0 1px 0 rgba(255, 230, 160, 0.3), 0 0 22px rgba(0, 240, 255, 0.28), 0 6px 18px rgba(0,0,0,0.55); }
+
+.mc-panel {
+  background: linear-gradient(180deg, rgba(34, 27, 48, 0.9), rgba(12, 10, 18, 0.94));
+  border: 1px solid rgba(212, 175, 55, 0.7); border-radius: 10px; backdrop-filter: blur(8px);
+  box-shadow: 0 0 0 3px rgba(10, 8, 14, 0.9), 0 0 0 4px rgba(163, 127, 31, 0.55), inset 0 1px 0 rgba(255, 230, 160, 0.18), inset 0 0 30px rgba(0,0,0,0.6), 0 16px 40px rgba(0, 0, 0, 0.7);
+}
+
+/* ---- Title FX layers ---- */
+.mc-rays {
+  position: absolute; left: 50%; top: -30%; width: 160vmax; height: 160vmax; transform: translateX(-50%);
+  background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 220, 150, 0.09) 0deg 4deg, transparent 4deg 13deg, rgba(160, 240, 255, 0.05) 13deg 16deg, transparent 16deg 26deg);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 45%); mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 45%);
+  mix-blend-mode: screen; animation: mc-rays 90s linear infinite; filter: blur(2px);
+}
+@keyframes mc-rays { to { transform: translateX(-50%) rotate(360deg); } }
+.mc-flare {
+  position: absolute; left: 50%; top: 28%; width: 46vmin; height: 46vmin; transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(200, 255, 255, 0.55) 0%, rgba(0, 240, 255, 0.22) 22%, rgba(255, 190, 80, 0.12) 45%, transparent 68%);
+  mix-blend-mode: screen; animation: mc-breathe 5s ease-in-out infinite;
+}
+@keyframes mc-breathe { 0%, 100% { opacity: 0.7; transform: translate(-50%, -50%) scale(0.95); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } }
+.mc-fog { position: absolute; left: -50%; width: 200%; height: 55%; bottom: -8%; filter: blur(30px); mix-blend-mode: screen; }
+.mc-fog-a { background: radial-gradient(ellipse 30% 45% at 20% 60%, rgba(150, 160, 200, 0.22), transparent), radial-gradient(ellipse 35% 40% at 65% 70%, rgba(120, 140, 190, 0.2), transparent); animation: mc-fog 38s linear infinite; }
+.mc-fog-b { bottom: -18%; opacity: 0.8; background: radial-gradient(ellipse 40% 45% at 40% 60%, rgba(90, 200, 220, 0.14), transparent), radial-gradient(ellipse 30% 40% at 85% 55%, rgba(170, 150, 210, 0.16), transparent); animation: mc-fog 56s linear infinite reverse; }
+@keyframes mc-fog { from { transform: translateX(0); } to { transform: translateX(25%); } }
+.mc-lightning { position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 0%, rgba(200, 230, 255, 0.5), transparent 60%); opacity: 0; mix-blend-mode: screen; animation: mc-flash 11s linear infinite; }
+@keyframes mc-flash { 0%, 88%, 100% { opacity: 0; } 89% { opacity: 0.9; } 90% { opacity: 0.1; } 91.5% { opacity: 0.7; } 94% { opacity: 0; } }
+.mc-ember { position: absolute; bottom: -12px; border-radius: 50%; background: radial-gradient(circle, #fff6d0, #ffb347 45%, rgba(255, 90, 20, 0)); box-shadow: 0 0 10px 2px rgba(255, 150, 50, 0.7); animation: mc-ember linear infinite; }
+.mc-ember-cool { background: radial-gradient(circle, #f0ffff, #00f0ff 45%, rgba(0, 120, 140, 0)); box-shadow: 0 0 10px 2px rgba(0, 240, 255, 0.6); }
+@keyframes mc-ember { 0% { transform: translate(0, 0) scale(1); opacity: 0; } 10% { opacity: 1; } 70% { opacity: 0.8; } 100% { transform: translate(var(--dx), -100vh) scale(0.3); opacity: 0; } }
+.mc-grain { position: absolute; inset: -50%; opacity: 0.07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: mc-grain 0.8s steps(4) infinite; }
+@keyframes mc-grain { 0% { transform: translate(0,0); } 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-1%, 3%); } }
+.mc-letterbox { position: absolute; inset: 0; box-shadow: inset 0 60px 60px -30px rgba(0,0,0,0.85), inset 0 -80px 80px -30px rgba(0,0,0,0.9); }
+@media (prefers-reduced-motion: reduce) { .mc-rays, .mc-fog, .mc-ember, .mc-grain, .mc-lightning, .mc-title-shine { animation: none; } }

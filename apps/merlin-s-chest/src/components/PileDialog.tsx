@@ -13,7 +13,7 @@ export function PileDialog({ open, tab, onTab, onClose, draw, discard }: {
     <Dialog open={open} onOpenChange={o => !o && onClose()}>
       <DialogContent className="mc-panel max-w-4xl border-primary/70 bg-popover">
         <DialogHeader>
-          <DialogTitle className="font-display text-2xl mc-gold-text">Your Piles</DialogTitle>
+          <DialogTitle className="font-deco text-2xl mc-gold-text">Your Piles</DialogTitle>
           <DialogDescription>The draw pile is shown in alphabetical order, so its shuffle stays secret.</DialogDescription>
         </DialogHeader>
         <Tabs value={tab} onValueChange={v => onTab(v as PileName)}>

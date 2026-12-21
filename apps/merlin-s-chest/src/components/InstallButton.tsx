@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Download } from 'lucide-react';
+import { Relic } from './Relic';
 import { toast } from 'sonner';
 
 type PromptEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
@@ -36,8 +36,8 @@ export function InstallButton() {
   };
 
   return (
-    <button onClick={install} className="fixed bottom-3 right-3 z-50 flex items-center gap-1.5 rounded-full border border-accent/40 bg-black/70 px-3 py-1.5 text-xs font-semibold text-accent backdrop-blur">
-      <Download className="h-3.5 w-3.5" /> Install
+    <button onClick={install} className="mc-btn-ghost fixed bottom-3 right-3 z-50 flex items-center gap-2 px-3 py-1.5 text-[11px]">
+      <Relic name="potion" /> Install
     </button>
   );
 }

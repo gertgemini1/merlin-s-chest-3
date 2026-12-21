@@ -22,7 +22,7 @@ export function RulesDialog({ open, onOpenChange }: { open: boolean; onOpenChang
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="mc-panel max-w-lg border-primary/70 bg-popover">
         <DialogHeader>
-          <DialogTitle className="font-display text-2xl mc-gold-text">How to Play</DialogTitle>
+          <DialogTitle className="font-deco text-2xl mc-gold-text">How to Play</DialogTitle>
           <DialogDescription>Spend your mana wisely and claim Merlin's Chest.</DialogDescription>
         </DialogHeader>
         <dl className="space-y-3">
