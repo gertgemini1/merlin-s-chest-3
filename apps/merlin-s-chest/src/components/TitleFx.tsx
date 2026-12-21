@@ -1,7 +1,30 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
+import { play, startAmbient, stopAmbient } from '../game/sfx';
 
 /** Cinematic title layers: volumetric light shafts, rolling fog, rising embers, a halo flare and a distant lightning flicker. */
+/** Fires a lightning flash and its thunder together, every 8–15 seconds. */
+function useStorm() {
+  const bolt = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    startAmbient();
+    let timer: ReturnType<typeof setTimeout>;
+    const strike = () => {
+      const near = Math.random() < 0.6;
+      bolt.current?.animate(
+        [{ opacity: 0 }, { opacity: near ? 0.95 : 0.55, offset: 0.04 }, { opacity: 0.1, offset: 0.12 }, { opacity: near ? 0.75 : 0.4, offset: 0.2 }, { opacity: 0.25, offset: 0.35 }, { opacity: 0 }],
+        { duration: 900, easing: 'ease-out' },
+      );
+      play(near ? 'thunder' : 'thunder_far', { volume: near ? 1 : 0.8 });
+      timer = setTimeout(strike, 8000 + Math.random() * 7000);
+    };
+    timer = setTimeout(strike, 3500);
+    return () => { clearTimeout(timer); stopAmbient(); };
+  }, []);
+  return bolt;
+}
+
 export function TitleFx() {
+  const bolt = useStorm();
   const embers = useMemo(
     () =>
       Array.from({ length: 38 }, (_, i) => ({
@@ -20,7 +43,7 @@ export function TitleFx() {
       <div className="mc-flare" />
       <div className="mc-fog mc-fog-a" />
       <div className="mc-fog mc-fog-b" />
-      <div className="mc-lightning" />
+      <div ref={bolt} className="mc-lightning" />
       {embers.map((e, i) => (
         <span
           key={i}

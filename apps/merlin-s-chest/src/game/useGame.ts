@@ -13,6 +13,7 @@ import {
   type CardId,
 } from './data';
 import { buildRoute, ENEMIES, type EnemyId, type Intent } from './enemies';
+import { play, type Sfx } from './sfx';
 import { CHAPTER_INTROS, EPILOGUE, INTERLUDES, PROLOGUE, type Chapter } from './lore';
 
 export interface CardInst { uid: string; id: CardId }
@@ -105,6 +106,7 @@ function initial(): Game {
 }
 
 const CARD_FX: Record<string, FxName> = { slash: 'slash', fire: 'fire', lightning: 'lightning', arcane: 'arcane' };
+const FX_SOUND: Record<FxName, Sfx> = { slash: 'slash', fire: 'fire', lightning: 'lightning', arcane: 'arcane', claw: 'claw', shield: 'shield', heal: 'heal', insight: 'insight' };
 const actOf = (encounter: number) => Math.floor(encounter / FIGHTS_PER_ACT);
 
 export function useGame(onSave?: (e: SaveEvent) => void) {
@@ -127,6 +129,7 @@ export function useGame(onSave?: (e: SaveEvent) => void) {
   const effect = (kind: FxName, at: Target) => {
     const id = ++fxId.current;
     g.fx = [...g.fx, { id, kind, at }];
+    play(FX_SOUND[kind]);
     force();
     setTimeout(() => { g.fx = g.fx.filter(p => p.id !== id); force(); }, 1300);
   };
@@ -142,10 +145,11 @@ export function useGame(onSave?: (e: SaveEvent) => void) {
       const absorbed = Math.min(f.block, dmg);
       f.block -= absorbed;
       dmg -= absorbed;
-      if (absorbed) float(target, `-${absorbed}`, 'block');
+      if (absorbed) { float(target, `-${absorbed}`, 'block'); play('block'); }
     }
     f.hp = Math.max(0, f.hp - dmg);
     if (dmg > 0) float(target, `-${dmg}`, ignoreBlock ? 'burn' : 'dmg');
+    if (dmg > 0) play(ignoreBlock ? 'burn' : dmg >= 10 ? 'hit_heavy' : 'hit', { delay: 0.04 });
     if (dmg >= 5) { g.shakeKey++; g.shakeHeavy = dmg >= 10; }
     if (dmg > 0 && target === 'player') flash('red');
     if (target === 'enemy') g.stats.dealt += dmg;
@@ -175,6 +179,7 @@ export function useGame(onSave?: (e: SaveEvent) => void) {
     if (!n) return;
     fighterOf(t)[key] += n;
     float(t, `${label} +${n}`, key === 'burn' ? 'burn' : 'status');
+    if (key === 'weak' || key === 'vuln') play('curse', { volume: 0.7 });
   };
 
   const drawOne = () => {
@@ -184,16 +189,18 @@ export function useGame(onSave?: (e: SaveEvent) => void) {
       g.draw = shuffle(g.discard);
       g.discard = [];
       g.shuffleKey++;
+      play('shuffle');
     }
     const card = g.draw.pop()!;
     g.hand = [...g.hand, card];
+    play('draw');
     force();
   };
   const drawCards = async (n: number) => {
     for (let i = 0; i < n; i++) { drawOne(); await sleep(110); }
   };
 
-  const lose = () => { g.phase = 'defeat'; save('lost'); force(); };
+  const lose = () => { play('defeat'); g.phase = 'defeat'; save('lost'); force(); };
 
   /** Start-of-turn upkeep: Shield and Thorns fade, Burn ticks, Regeneration heals, debuffs wear off. */
   const upkeep = async (t: Target): Promise<boolean> => {
@@ -241,6 +248,8 @@ export function useGame(onSave?: (e: SaveEvent) => void) {
     });
     g.player = { ...fighter(keep.maxHp), hp: keep.hp };
     force();
+    play('battle', { vary: false });
+    play('shuffle', { delay: 0.9 });
     await sleep(1600);
     await startPlayerTurn();
   };
@@ -261,6 +270,7 @@ export function useGame(onSave?: (e: SaveEvent) => void) {
 
   const winEncounter = async () => {
     flash('white');
+    play('victory', { vary: false });
     await sleep(900);
     if (g.encounter >= TOTAL_FIGHTS - 1) {
       save('won');
@@ -275,6 +285,7 @@ export function useGame(onSave?: (e: SaveEvent) => void) {
   };
 
   const continueStory = () => {
+    play('page');
     if (g.storyNext === 'intro') return enterFight(g.encounter);
     if (g.storyNext === 'battle') return void startEncounter(g.encounter);
     if (g.storyNext === 'spoils') { g.phase = 'spoils'; force(); return; }
@@ -294,6 +305,7 @@ export function useGame(onSave?: (e: SaveEvent) => void) {
     g.hand = g.hand.filter(c => c.uid !== cardUid);
     g.played = [...g.played, card];
     force();
+    play('play');
     await sleep(260);
 
     if (def.strength) status('player', 'strength', def.strength, 'Strength');
@@ -322,7 +334,7 @@ export function useGame(onSave?: (e: SaveEvent) => void) {
     if (def.burn) status('enemy', 'burn', def.burn, 'Burn');
     if (def.weak) status('enemy', 'weak', def.weak, 'Weak');
     if (def.vuln) status('enemy', 'vuln', def.vuln, 'Vulnerable');
-    if (def.stun) { g.enemy.stun = true; float('enemy', 'Stunned', 'status'); }
+    if (def.stun) { play('thunder_far', { volume: 0.6 }); g.enemy.stun = true; float('enemy', 'Stunned', 'status'); }
     if (def.heal) {
       effect('heal', 'player');
       flash('green');
@@ -373,6 +385,7 @@ export function useGame(onSave?: (e: SaveEvent) => void) {
     g.hand = [];
     g.played = [];
     force();
+    play('endturn', { vary: false });
     await sleep(750);
     const def = ENEMIES[g.route[g.encounter]];
     if (!(await upkeep('enemy'))) { await winEncounter(); return; }
@@ -407,7 +420,7 @@ export function useGame(onSave?: (e: SaveEvent) => void) {
   };
   const toTitle = () => { Object.assign(g, initial()); force(); };
   const pickReward = (id: CardId | null) => {
-    if (id) g.deck = [...g.deck, id];
+    if (id) { g.deck = [...g.deck, id]; play('reward'); }
     g.encounter++;
     save('progress');
     enterFight(g.encounter);

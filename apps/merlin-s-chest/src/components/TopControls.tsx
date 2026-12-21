@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Relic } from './Relic';
+import { isMuted, setMuted, unlockAudio } from '../game/sfx';
 import { useRouteContext } from '@tanstack/react-router';
 import { loginWithRedirect, logout } from 'zitejs/auth';
 import { ChronicleDialog } from './ChronicleDialog';
@@ -24,8 +25,12 @@ export function TopControls() {
   const fs = useFullscreen();
   const [rules, setRules] = useState(false);
   const [chron, setChron] = useState(false);
+  const [muted, setMutedState] = useState(false);
+  useEffect(() => { setMutedState(isMuted()); }, []);
+  const toggleSound = () => { const m = !muted; setMuted(m); setMutedState(m); if (!m) unlockAudio(); };
   return (
     <div className="fixed right-3 top-2 z-[45] flex items-center gap-1.5">
+      <IconBtn label={muted ? 'Sound off' : 'Sound on'} onClick={toggleSound}><Relic name="crystal" className={muted ? 'opacity-30 grayscale' : undefined} /></IconBtn>
       <IconBtn label="Chronicle" onClick={() => setChron(true)}><Relic name="scroll" /></IconBtn>
       <IconBtn label="Rules" onClick={() => setRules(true)}><Relic name="book" /></IconBtn>
       {user ? (
