@@ -12,6 +12,7 @@ import { PileDialog, type PileName } from './PileDialog';
 import { CinematicFx, ScreenFlash } from './CinematicFx';
 import { ENCOUNTER_SCENE, SceneImage } from '../game/scenes';
 import { useCardWidth } from './useCardWidth';
+import { BattleFigures } from './BattleFigures';
 
 export function Battle({ api }: { api: GameApi }) {
   const { g } = api;
@@ -32,6 +33,7 @@ export function Battle({ api }: { api: GameApi }) {
       <SceneImage scene={ENCOUNTER_SCENE[api.act]} className="opacity-50" />
     </motion.div>
     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(13,13,20,0.25),rgba(13,13,20,0.92)_75%)]" />
+    <BattleFigures api={api} />
     <EncounterBanner api={api} />
     <div ref={scope} className="relative flex h-full flex-col">
       <header className="relative z-30 flex items-center justify-between gap-2 px-4 py-2 pr-48">
