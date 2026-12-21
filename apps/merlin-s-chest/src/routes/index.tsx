@@ -12,6 +12,9 @@ import { TopControls } from '../components/TopControls';
 import { CheatMenu } from '../components/CheatMenu';
 import { InstallButton } from '../components/InstallButton';
 import { AppBoot } from '../components/AppBoot';
+import { useEffect } from 'react';
+import { playMood, type Mood } from '../game/music';
+import { ENEMIES } from '../game/enemies';
 
 export const Route = createFileRoute('/')({
   ssr: false,
@@ -30,6 +33,10 @@ function Game() {
   });
   const api = useGame(user ? e => saver.mutate(e) : undefined);
   const { g } = api;
+  const foe = ENEMIES[g.route[g.encounter]];
+  const mood: Mood = g.phase === 'title' ? 'title' : g.phase === 'story' ? 'story' : g.phase === 'spoils' || g.phase === 'victory' ? 'spoils'
+    : foe?.boss ? 'boss' : (['act1', 'act2', 'act3'] as const)[Math.min(2, Math.floor(g.encounter / 3))];
+  useEffect(() => { playMood(mood); }, [mood]);
   const inBattle = g.phase === 'battle' || g.phase === 'victory' || g.phase === 'defeat';
   const save = saveQuery.data ?? null;
   const viewKey = g.phase === 'story' ? `story-${g.story.title}` : g.phase === 'title' || g.phase === 'spoils' ? g.phase : `battle-${g.encounter}`;

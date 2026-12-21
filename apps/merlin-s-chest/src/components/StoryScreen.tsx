@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Relic } from './Relic';
 import type { Chapter } from '../game/lore';
 import { SceneImage } from '../game/scenes';
+import { isNarratorOff, narrate, stopNarration } from '../game/narrator';
 
 /** A letterboxed, slowly zooming painted scene with the chapter text revealed line by line. */
 export function StoryScreen({ chapter, onContinue }: { chapter: Chapter; onContinue: () => void }) {
@@ -12,11 +13,22 @@ export function StoryScreen({ chapter, onContinue }: { chapter: Chapter; onConti
   useEffect(() => {
     setShown(1);
   }, [chapter]);
+  const [skipped, setSkipped] = useState(false);
+  useEffect(() => { setSkipped(false); }, [chapter]);
+  useEffect(() => () => stopNarration(), []);
   useEffect(() => {
-    if (all) return;
-    const t = setTimeout(() => setShown(s => s + 1), 2600);
-    return () => clearTimeout(t);
-  }, [shown, all]);
+    if (skipped || shown > chapter.paragraphs.length) return;
+    if (isNarratorOff()) {
+      if (all) return;
+      const t = setTimeout(() => setShown(s => s + 1), 2600);
+      return () => clearTimeout(t);
+    }
+    let live = true;
+    const t = setTimeout(() => {
+      void narrate(chapter.paragraphs[shown - 1]).then(() => { if (live) setTimeout(() => live && setShown(s => Math.min(s + 1, chapter.paragraphs.length + 1)), 500); });
+    }, shown === 1 ? 900 : 0);
+    return () => { live = false; clearTimeout(t); stopNarration(); };
+  }, [shown, chapter, skipped]);
 
   return (
     <div className="relative z-10 flex h-[100dvh] flex-col overflow-hidden bg-black">
@@ -45,11 +57,11 @@ export function StoryScreen({ chapter, onContinue }: { chapter: Chapter; onConti
           </div>
           <div className="mt-8 flex gap-3">
             {all ? (
-              <motion.button initial={{ opacity: 0 }} animate={{ opacity: 1 }} onClick={onContinue} className="mc-btn flex items-center gap-2 px-8 py-3 text-lg">
+              <motion.button initial={{ opacity: 0 }} animate={{ opacity: 1 }} onClick={() => { stopNarration(); onContinue(); }} className="mc-btn flex items-center gap-2 px-8 py-3 text-lg">
                 Continue <Relic name="key" className="h-5 w-5" />
               </motion.button>
             ) : (
-              <button onClick={() => setShown(chapter.paragraphs.length)} className="mc-btn-ghost flex items-center gap-2 px-5 py-2.5">
+              <button onClick={() => { setSkipped(true); stopNarration(); setShown(chapter.paragraphs.length); }} className="mc-btn-ghost flex items-center gap-2 px-5 py-2.5">
                 <Relic name="hourglass" className="h-5 w-5" /> Reveal all
               </button>
             )}

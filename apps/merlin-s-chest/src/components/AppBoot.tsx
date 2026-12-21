@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { play, unlockAudio } from '../game/sfx';
+import { resumeMusic } from '../game/music';
 
 const scriptSet = (root: ParentNode) =>
   new Set(
@@ -40,7 +41,7 @@ export function AppBoot() {
     const onVisible = () => { if (document.visibilityState === 'visible') void checkForUpdate(); };
     document.addEventListener('visibilitychange', onVisible);
 
-    const first = () => { unlockAudio(); enterFullscreen(); };
+    const first = () => { unlockAudio(); resumeMusic(); enterFullscreen(); };
     window.addEventListener('pointerdown', first, { once: true });
     window.addEventListener('keydown', first, { once: true });
 

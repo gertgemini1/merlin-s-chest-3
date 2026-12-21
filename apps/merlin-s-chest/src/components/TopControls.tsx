@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Relic } from './Relic';
 import { isMuted, setMuted, unlockAudio } from '../game/sfx';
+import { isMusicOff, setMusicOff } from '../game/music';
+import { isNarratorOff, setNarratorOff } from '../game/narrator';
 import { useRouteContext } from '@tanstack/react-router';
 import { loginWithRedirect, logout } from 'zitejs/auth';
 import { ChronicleDialog } from './ChronicleDialog';
@@ -26,11 +28,15 @@ export function TopControls() {
   const [rules, setRules] = useState(false);
   const [chron, setChron] = useState(false);
   const [muted, setMutedState] = useState(false);
-  useEffect(() => { setMutedState(isMuted()); }, []);
+  const [musicOff, setMusicOffState] = useState(false);
+  const [narrOff, setNarrOff] = useState(false);
+  useEffect(() => { setMutedState(isMuted()); setMusicOffState(isMusicOff()); setNarrOff(isNarratorOff()); }, []);
   const toggleSound = () => { const m = !muted; setMuted(m); setMutedState(m); if (!m) unlockAudio(); };
   return (
     <div className="fixed right-3 top-2 z-[45] flex items-center gap-1.5">
       <IconBtn label={muted ? 'Sound off' : 'Sound on'} onClick={toggleSound}><Relic name="crystal" className={muted ? 'opacity-30 grayscale' : undefined} /></IconBtn>
+      <IconBtn label={musicOff ? 'Music off' : 'Music on'} onClick={() => { setMusicOff(!musicOff); setMusicOffState(!musicOff); }}><Relic name="hourglass" className={musicOff ? 'opacity-30 grayscale' : undefined} /></IconBtn>
+      <IconBtn label={narrOff ? 'Narrator off' : 'Narrator on'} onClick={() => { setNarratorOff(!narrOff); setNarrOff(!narrOff); }}><Relic name="letter" className={narrOff ? 'opacity-30 grayscale' : undefined} /></IconBtn>
       <IconBtn label="Chronicle" onClick={() => setChron(true)}><Relic name="scroll" /></IconBtn>
       <IconBtn label="Rules" onClick={() => setRules(true)}><Relic name="book" /></IconBtn>
       {user ? (
